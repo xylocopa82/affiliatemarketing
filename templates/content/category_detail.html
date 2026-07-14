@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} Reviews | Tool Compass{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>{{ category.name }}</h1>
+  {% if category.description %}<p>{{ category.description }}</p>{% endif %}
+</section>
+
+{% if reviews %}
+<section class="card">
+  {% for review in reviews %}
+    <article class="card spaced-card">
+      <h2><a href="{% url 'review_detail' category.slug review.slug %}">{{ review.title }}</a></h2>
+      <p>{{ review.verdict|default:review.product.description }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% else %}
+<p class="card">Reviews are coming soon.</p>
+{% endif %}
+{% endblock %}

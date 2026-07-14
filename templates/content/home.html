@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card hero">
+  <span class="pill">Trusted recommendations</span>
+  <h1>Real builds. Real comparisons. No guesswork.</h1>
+  <p>Practical SaaS and web-hosting recommendations for people building online.</p>
+  <p><a href="{% url 'blog_list' %}">Browse the latest articles</a>, explore the best-reviewed tools by category, or <a href="{% url 'job_list' %}">view open roles</a>.</p>
+  <div class="stats-strip">
+    <div class="stat-pill"><strong>8+</strong><span>Published reviews</span></div>
+    <div class="stat-pill"><strong>3+</strong><span>Featured guides</span></div>
+    <div class="stat-pill"><strong>100%</strong><span>Transparent disclosure</span></div>
+  </div>
+</section>
+
+{% if categories %}
+<section class="card">
+  <h2>Explore by category</h2>
+  <ul class="list">
+    {% for category in categories %}
+      <li><a href="{% url 'category_detail' category.slug %}">{{ category.name }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if featured_posts %}
+<section class="card">
+  <h2>From the blog</h2>
+  <div class="carousel">
+    {% for post in featured_posts %}
+      <article class="card featured-card carousel-slide{% if forloop.first %} is-active{% endif %}">
+        {% if post.cover_image %}
+          <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
+        {% endif %}
+        <div>
+          <h3><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h3>
+          <p>{{ post.excerpt }}</p>
+          <a class="cta" href="/blog/{{ post.slug }}/">Read article →</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <div class="carousel-controls">
+    <button type="button" data-carousel-slide="0" class="carousel-button">1</button>
+    <button type="button" data-carousel-slide="1" class="carousel-button">2</button>
+    <button type="button" data-carousel-slide="2" class="carousel-button">3</button>
+  </div>
+</section>
+{% endif %}
+
+{% if reviews %}
+<section class="card">
+  <h2>Latest reviews</h2>
+  {% for review in reviews %}
+    <article class="card review-card spaced-card">
+      <div class="meta">{{ review.product.category.name }}</div>
+      <h3><a href="{% url 'review_detail' review.product.category.slug review.slug %}">{{ review.title }}</a></h3>
+      <p>{{ review.verdict|default:review.product.description }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

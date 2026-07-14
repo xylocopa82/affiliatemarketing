@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Tool Compass{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'content/site.css' %}">
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="/">Tool Compass</a>
+        <nav class="site-nav">
+          <a href="{% url 'blog_list' %}">Blog</a>
+          <a href="{% url 'job_list' %}">Jobs</a>
+          <a href="{% url 'static_page' 'about' %}">About</a>
+          <a href="{% url 'static_page' 'affiliate-disclosure' %}">Disclosure</a>
+        </nav>
+      </header>
+      <main class="content">{% block content %}{% endblock %}</main>
+      <footer class="site-footer">
+        <a href="{% url 'static_page' 'privacy-policy' %}">Privacy</a> ·
+        <a href="{% url 'static_page' 'cookie-policy' %}">Cookies</a> ·
+        <a href="{% url 'static_page' 'contact' %}">Contact</a>
+      </footer>
+    </div>
+    <script src="{% static 'content/site.js' %}" defer></script>
+  </body>
+</html>

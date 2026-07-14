@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ review.meta_title|default:review.title }}{% endblock %}
+{% block content %}
+<article class="card">
+  <p><a href="{% url 'category_detail' review.product.category.slug %}">{{ review.product.category.name }}</a></p>
+  <h1>{{ review.title }}</h1>
+  {% if review.meta_description %}<p>{{ review.meta_description }}</p>{% endif %}
+
+  {% if review.verdict %}
+    <section>
+      <h2>Quick verdict</h2>
+      <p>{{ review.verdict }}</p>
+    </section>
+  {% endif %}
+
+  {% if review.features %}<section><h2>Features</h2>{{ review.features|linebreaks }}</section>{% endif %}
+  {% if review.benefits %}<section><h2>Benefits</h2>{{ review.benefits|linebreaks }}</section>{% endif %}
+  {% if review.pros %}<section><h2>Pros</h2>{{ review.pros|linebreaks }}</section>{% endif %}
+  {% if review.cons %}<section><h2>Cons</h2>{{ review.cons|linebreaks }}</section>{% endif %}
+  {% if review.pricing_summary %}<section><h2>Pricing</h2>{{ review.pricing_summary|linebreaks }}</section>{% endif %}
+  {% if review.alternatives %}<section><h2>Alternatives</h2>{{ review.alternatives|linebreaks }}</section>{% endif %}
+
+  <section>
+    <h2>Full review</h2>
+    {{ review.body|linebreaks }}
+  </section>
+
+  {% if review.faq %}<section><h2>FAQ</h2>{{ review.faq|linebreaks }}</section>{% endif %}
+
+  <section>
+    <h2>Ready to try it?</h2>
+    <p><a href="{% url 'affiliate_redirect' review.product.slug %}" rel="sponsored">Visit {{ review.product.name }}</a></p>
+  </section>
+</article>
+{% endblock %}

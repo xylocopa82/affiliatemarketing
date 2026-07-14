@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Apply for {{ job.title }} | Tool Compass{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Apply for {{ job.title }}</h1>
+  <p>{{ job.company_name }} &middot; {{ job.location|default:"Remote" }}</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.website }}
+    {% if form.non_field_errors %}
+      <div role="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form.visible_fields %}
+      <p>
+        {{ field.label_tag }}<br>
+        {{ field }}
+        {% if field.name == "resume" %}<br><small>PDF, DOC, or DOCX only; maximum 5 MB.</small>{% endif %}
+        {% if field.errors %}<br><span role="alert">{{ field.errors }}</span>{% endif %}
+      </p>
+    {% endfor %}
+    <button type="submit">Submit application</button>
+  </form>
+</section>
+{% endblock %}

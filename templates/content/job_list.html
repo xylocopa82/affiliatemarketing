@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Jobs | Tool Compass{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>Open roles</h1>
+  <p>Discover remote and hybrid opportunities from teams building products, content, and growth experiences.</p>
+</section>
+
+{% if jobs %}
+<section class="card">
+  {% for job in jobs %}
+    <article class="card spaced-card">
+      <h2><a href="{% url 'job_detail' job.slug %}">{{ job.title }}</a></h2>
+      <p>{{ job.company_name }} · {{ job.location|default:"Remote" }}</p>
+      <p>{{ job.description|truncatewords:24 }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% else %}
+<p class="card">No vacancies are available right now.</p>
+{% endif %}
+{% endblock %}

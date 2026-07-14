@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ post.meta_title|default:post.title }}{% endblock %}
+{% block content %}
+<article class="card">
+  <h1>{{ post.title }}</h1>
+  {% if post.meta_description %}<p>{{ post.meta_description }}</p>{% endif %}
+  {% if post.excerpt %}<p>{{ post.excerpt }}</p>{% endif %}
+  {% if post.cover_image %}
+    <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="blog-cover-image">
+  {% endif %}
+  <section>{{ post.body|linebreaks }}</section>
+</article>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Blog | Tool Compass{% endblock %}
+{% block content %}
+<section class="card hero">
+  <h1>Blog</h1>
+  <p>Practical notes, tutorials, and product insights from the Tool Compass team.</p>
+</section>
+
+{% if posts %}
+<section class="card">
+  {% for post in posts %}
+    <article class="card spaced-card">
+      {% if post.cover_image %}
+        <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" class="blog-list-image">
+      {% endif %}
+      <h2><a href="/blog/{{ post.slug }}/">{{ post.title }}</a></h2>
+      <p>{{ post.excerpt }}</p>
+    </article>
+  {% endfor %}
+</section>
+{% else %}
+<p class="card">Articles are coming soon.</p>
+{% endif %}
+{% endblock %}

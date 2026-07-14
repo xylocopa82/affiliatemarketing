@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} | Tool Compass{% endblock %}
+{% block content %}
+<article class="card">
+  <h1>{{ job.title }}</h1>
+  <p><strong>{{ job.company_name }}</strong> · {{ job.location|default:"Remote" }}</p>
+  <section>
+    <h2>Role summary</h2>
+    <p>{{ job.description }}</p>
+  </section>
+  <section>
+    <h2>Apply</h2>
+    <p><a href="{% url 'job_apply' job.slug %}">Submit an application</a></p>
+    {% if job.safe_application_url %}
+      <p><a href="{{ job.safe_application_url }}" target="_blank" rel="noopener noreferrer">Open external application link</a></p>
+    {% endif %}
+  </section>
+</article>
+{% endblock %}
